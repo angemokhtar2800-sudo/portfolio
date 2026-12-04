@@ -1,0 +1,53 @@
+// ============================================================
+// Variables : couleurs, polices, tailles d'écran, mouvement
+// Changez une valeur ici, elle se met à jour partout.
+// ============================================================
+
+// --- Eau de nuit (fonds, du plus sombre au plus clair) ---
+$night: #120d2e;
+$deep: #1a1442;
+$water: #241c5c;
+$pond-glow: #2b2470;
+
+// --- Violets (couleur principale) ---
+$violet: #4a3aa8;
+$iris: #a796ff;
+
+// --- Clairs (textes) ---
+$lavender: #cdbff5;
+$mist: #f2ecff;
+$muted: #b8acdf;
+
+// --- Nénuphars ---
+$pad-light: #6f9a52;
+$pad-mid: #3f6b3e;
+$pad-dark: #24452e;
+
+// --- Traits et voiles ---
+$line: rgba(205, 191, 245, 0.18);
+$line-strong: rgba(205, 191, 245, 0.45);
+$veil: rgba(18, 13, 46, 0.35);
+$veil-strong: rgba(18, 13, 46, 0.6);
+
+// --- Polices (fichiers dans fonts/) ---
+$font-display: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
+$font-text: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+
+// --- Mise en page ---
+$wrap-max: 72rem;
+$gutter: 1.25rem;
+
+// --- Tailles d'écran (utilisées par les mixins above / below) ---
+$breakpoints: (
+  "phone": 40rem,
+  "small": 42rem,
+  "tablet": 48rem,
+  "desktop": 62.5rem,
+);
+
+// --- Mouvement ---
+$ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+$fast: 200ms;
+$base: 220ms;
+$slow: 300ms;
+$reveal: 700ms;

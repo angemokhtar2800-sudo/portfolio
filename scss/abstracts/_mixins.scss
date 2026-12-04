@@ -1,0 +1,43 @@
+// ============================================================
+// Mixins : raccourcis réutilisables
+// ============================================================
+@use "sass:list";
+@use "sass:map";
+@use "variables" as *;
+
+// Écrans plus larges que le palier : @include above("desktop") { ... }
+@mixin above($name) {
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+// Écrans plus étroits que le palier : @include below("phone") { ... }
+@mixin below($name) {
+  @media (max-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+// Pour les personnes qui ont demandé moins d'animations
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+// Appareils tactiles (pas de survol)
+@mixin touch {
+  @media (hover: none) {
+    @content;
+  }
+}
+
+// Transition standard du site
+@mixin ease($props...) {
+  $list: ();
+  @each $p in $props {
+    $list: list.append($list, $p $base $ease-out, comma);
+  }
+  transition: $list;
+}

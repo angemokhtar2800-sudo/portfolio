@@ -1,0 +1,18 @@
+// ============================================================
+// Pied de page
+// ============================================================
+@use "../abstracts/variables" as *;
+
+footer {
+  background: $night;
+
+  .wrap {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-block: 1.75rem 2.5rem;
+    color: $muted;
+    font-size: 0.9375rem;
+  }
+}

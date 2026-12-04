@@ -1,0 +1,412 @@
+// ============================================================
+// Projets : un étang où chaque nénuphar cache un projet.
+// Un clic sur un nénuphar fait émerger la fiche du projet.
+//
+// Sans JavaScript, les fiches s'affichent simplement en liste.
+// Avec JavaScript (classe .js sur <html>), elles deviennent des
+// fiches qui s'ouvrent depuis leur nénuphar.
+// ============================================================
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// L'étang occupe toute la section, titre compris, comme l'accueil
+#projets {
+  .js & {
+    padding-block: 0;
+    background: $water;
+  }
+}
+
+// ------------------------------------------------------------
+// L'étang
+// ------------------------------------------------------------
+.lily-pond {
+  position: relative;
+  isolation: isolate;
+
+  canvas {
+    display: none;
+  }
+
+  &__head {
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  }
+
+  .js & {
+    min-height: max(100svh, 46rem);
+    overflow: hidden;
+    padding-top: clamp(4.5rem, 11vw, 8rem);
+
+    canvas {
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    @include below("tablet") {
+      min-height: max(100svh, 44rem);
+    }
+  }
+}
+
+// ------------------------------------------------------------
+// La brume : un grand bouton transparent sur tout l'étang.
+// Son texte se pose au centre, là où nagent les koï.
+// ------------------------------------------------------------
+.mist-veil {
+  display: none;
+
+  .js & {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 1rem;
+    padding: 30vh $gutter 0;
+    border: 0;
+    background: none;
+    color: $mist;
+    font: inherit;
+    cursor: pointer;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+    transition: opacity 900ms $ease-out, visibility 0s linear 900ms;
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  &__ja {
+    font-family: $font-display;
+    font-weight: 500;
+    font-size: clamp(3rem, 7vw, 4.5rem);
+    line-height: 1;
+    color: $lavender;
+  }
+
+  &__label {
+    padding: 0.85rem 1.4rem;
+    border: 1px solid $line-strong;
+    background: $veil;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    @include ease(background-color, border-color);
+  }
+
+  &__note {
+    font-size: 0.9375rem;
+    color: $muted;
+  }
+
+  &:hover &__label {
+    border-color: $mist;
+    background: $veil-strong;
+  }
+
+  &:focus-visible &__label {
+    outline: 2px solid $lavender;
+    outline-offset: 4px;
+  }
+
+  // Une fois cliquée, la brume s'efface (le dessin se dissipe dans le canvas)
+  [data-state="merging"] &,
+  [data-state="open"] & {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+// ------------------------------------------------------------
+// Un nénuphar = un bouton (créé par js/projets.js)
+// Sa place vient de --x et --y (en %), réglables avec
+// data-x et data-y sur la fiche du projet.
+// ------------------------------------------------------------
+.lily {
+  --size: clamp(4.5rem, 9vw, 8rem);
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: 1;
+  transition: opacity 600ms $ease-out, scale 800ms $ease-out, visibility 0s;
+  transition-delay: calc(var(--i, 0) * 120ms);
+
+  // Cachés sous la brume et pendant la fusion, ils remontent ensuite un par un
+  [data-state="veiled"] &,
+  [data-state="merging"] & {
+    opacity: 0;
+    scale: 0.6;
+    visibility: hidden;
+    transition: none;
+  }
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  width: var(--size);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $mist;
+  font: inherit;
+  cursor: pointer;
+  transform: translate(-50%, -30%);
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &__leaf {
+    width: var(--size);
+    height: var(--size);
+    display: block;
+    rotate: var(--rot, 0deg);
+    filter: drop-shadow(6px 10px 8px rgba(8, 5, 24, 0.5));
+    transition: rotate 700ms $ease-out, scale 400ms $ease-out, translate 400ms $ease-out, filter 400ms $ease-out;
+    animation: lily-float 7s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i, 0) * -1.7s);
+  }
+
+  &__rim {
+    stroke: rgba(190, 225, 150, 0.35);
+    transition: stroke $slow $ease-out;
+  }
+
+  &__name {
+    font-family: $font-display;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.3;
+    text-align: center;
+    width: max-content;
+    max-width: 11rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+    transition: color $fast $ease-out;
+  }
+
+  &:hover &__leaf {
+    scale: 1.06;
+    translate: 0 -3px;
+    filter: drop-shadow(9px 16px 12px rgba(8, 5, 24, 0.55));
+  }
+
+  &:hover &__name {
+    color: $lavender;
+  }
+
+  &:focus-visible &__leaf {
+    outline: 2px solid $lavender;
+    outline-offset: 6px;
+    border-radius: 50%;
+  }
+
+  // Nénuphar ouvert : il pivote et s'enfonce un peu dans l'eau
+  &[aria-expanded="true"] &__leaf {
+    rotate: calc(var(--rot, 0deg) + 50deg);
+    scale: 0.9;
+  }
+
+  &[aria-expanded="true"] &__rim {
+    stroke: $lavender;
+  }
+
+  &[aria-expanded="true"] &__name {
+    color: $lavender;
+  }
+
+  @include reduced-motion {
+    &__leaf {
+      animation: none;
+    }
+  }
+}
+
+@keyframes lily-float {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 -4px;
+  }
+}
+
+// ------------------------------------------------------------
+// La fiche d'un projet
+// ------------------------------------------------------------
+.project {
+  padding: 2.25rem 0;
+  border-top: 1px solid $line;
+
+  h3 {
+    font-size: clamp(1.5rem, 3vw, 2.125rem);
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+    padding-right: 3rem;
+
+    // Le titre reçoit le focus à l'ouverture, sans contour
+    &:focus {
+      outline: none;
+    }
+  }
+
+  p {
+    margin: 0 0 1rem;
+    color: $muted;
+    max-width: 60ch;
+  }
+
+  .stack {
+    font-size: 0.9375rem;
+    color: $lavender;
+  }
+
+  // Image facultative : <img class="project__media" src="images/..." alt="...">
+  &__media {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border: 1px solid $line;
+    margin-bottom: 1.5rem;
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  // Bouton « Fermer » (créé par js/projets.js)
+  &__close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 1px solid $line-strong;
+    background: none;
+    color: $mist;
+    cursor: pointer;
+    @include ease(border-color, background-color);
+
+    &:hover {
+      border-color: $mist;
+      background: $veil-strong;
+    }
+
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  // Avec JavaScript : la fiche flotte sur l'étang et sort du nénuphar
+  .js .lily-pond & {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    width: min(34rem, 100% - #{$gutter * 2});
+    max-height: calc(100% - 2.5rem);
+    overflow-y: auto;
+    padding: clamp(1.75rem, 3vw, 2.5rem);
+    border: 1px solid $line-strong;
+    background: rgba($night, 0.95);
+    translate: 0 -50%;
+    visibility: hidden;
+    clip-path: circle(0 at var(--ox, 50%) var(--oy, 50%));
+    transition: clip-path $reveal $ease-out, visibility 0s linear $reveal;
+
+    > :not(.project__close) {
+      opacity: 0;
+      translate: 0 8px;
+      transition: opacity 300ms $ease-out, translate 300ms $ease-out;
+    }
+
+    &[data-side="right"] {
+      right: max(#{$gutter}, calc((100% - #{$wrap-max}) / 2));
+    }
+
+    &[data-side="left"] {
+      left: max(#{$gutter}, calc((100% - #{$wrap-max}) / 2));
+    }
+
+    &.is-open {
+      visibility: visible;
+      // --r : distance du nénuphar au coin le plus loin de la fiche (calculée en JS)
+      clip-path: circle(var(--r, 150%) at var(--ox, 50%) var(--oy, 50%));
+      transition: clip-path $reveal $ease-out, visibility 0s;
+
+      > :not(.project__close) {
+        opacity: 1;
+        translate: 0 0;
+        transition-delay: 220ms;
+      }
+    }
+
+    // Apparition terminée : plus de découpe, l'ombre de la fiche redevient visible
+    &.is-open.is-settled {
+      clip-path: none;
+    }
+
+    @include below("tablet") {
+      top: auto;
+      bottom: $gutter;
+      left: $gutter;
+      right: $gutter;
+      width: auto;
+      translate: none;
+      max-height: calc(100% - #{$gutter * 2});
+    }
+
+    @include reduced-motion {
+      transition: none;
+
+      > :not(.project__close) {
+        transition: none;
+      }
+    }
+  }
+}
+
+// Phrase d'aide sous l'étang
+.lily-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 1.5rem;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: 0.875rem;
+  color: $muted;
+  white-space: nowrap;
+  pointer-events: none;
+
+  svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .no-js &,
+  [data-state="veiled"] &,
+  [data-state="merging"] & {
+    display: none;
+  }
+
+  // Sur téléphone, la phrase du titre suffit
+  @include below("tablet") {
+    display: none;
+  }
+}

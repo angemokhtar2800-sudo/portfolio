@@ -1,0 +1,13 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "description": "Portfolio front-end, servi en local",
+  "scripts": {
+    "dev": "node dev.js",
+    "start": "node server.js",
+    "build": "sass scss/main.scss css/main.css --no-source-map --style=expanded"
+  },
+  "devDependencies": {
+    "sass": "^1.106.1"
+  }
+}

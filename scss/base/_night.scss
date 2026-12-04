@@ -1,0 +1,100 @@
+// ============================================================
+// La nuit : posée par js/nuit.js sur <html data-time="night">
+// quand la nuit tombe à l'heure française.
+// Les étangs (canvas) s'assombrissent d'eux-mêmes ; ici on assombrit
+// les sections peintes, le fond et on gère le bouton lune / soleil.
+// ============================================================
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+$night-deep: #0b0820;
+$night-veil: rgba(4, 2, 16, 0.45);
+$night-fade: 2s;
+
+body,
+footer {
+  transition: background-color $night-fade ease;
+}
+
+[data-time="night"] {
+  body,
+  footer {
+    background-color: $night-deep;
+  }
+}
+
+// À propos et Contact : un voile de nuit sous le contenu
+#a-propos,
+#contact {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: $night-veil;
+    opacity: 0;
+    transition: opacity $night-fade ease;
+    pointer-events: none;
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  [data-time="night"] &::before {
+    opacity: 1;
+  }
+}
+
+// Lucioles (js/lucioles.js) : un calque fixe, transparent aux clics
+.fireflies {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 20;
+  pointer-events: none;
+}
+
+// Bouton lune / soleil du menu
+.time-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid $line-strong;
+  background: none;
+  color: $muted;
+  cursor: pointer;
+  @include ease(border-color, color);
+
+  &:hover {
+    border-color: $mist;
+    color: $mist;
+  }
+
+  // Au doigt : un bouton plus grand
+  @include touch {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  &__sun {
+    display: none;
+  }
+
+  [data-time="night"] & {
+    .time-toggle__moon {
+      display: none;
+    }
+    .time-toggle__sun {
+      display: block;
+    }
+  }
+}

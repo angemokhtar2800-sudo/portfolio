@@ -1,0 +1,27 @@
+// ============================================================
+// Point d'entrée des styles du portfolio
+// Ce fichier est compilé en css/main.css (voir README.md).
+//
+//   abstracts/  variables (couleurs, polices…) et mixins
+//   base/       polices et réglages globaux
+//   layout/     navigation et pied de page
+//   components/ boutons, bandes et vagues
+//   sections/   une feuille par section de la page
+// ============================================================
+
+@use "base/fonts";
+@use "base/base";
+
+@use "layout/nav";
+@use "layout/footer";
+
+@use "components/buttons";
+@use "components/band";
+
+@use "sections/hero";
+@use "sections/projects";
+@use "sections/about";
+@use "sections/contact";
+@use "sections/lanterns";
+
+@use "base/night";

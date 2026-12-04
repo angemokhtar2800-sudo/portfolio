@@ -1,0 +1,114 @@
+// ============================================================
+// Base : réglages globaux de la page
+// ============================================================
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+:root {
+  // Motif de vagues seigaiha (青海波), réutilisé par les bandes .wave
+  --seigaiha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cg fill='%23120d2e' stroke='%23cdbff5' stroke-opacity='.32' stroke-width='1'%3E%3Cg id='s'%3E%3Ccircle r='19.5'/%3E%3Ccircle r='14.5'/%3E%3Ccircle r='9.5'/%3E%3Ccircle r='4.5'/%3E%3C/g%3E%3Cuse href='%23s' x='20' y='0'/%3E%3Cuse href='%23s' x='0' y='10'/%3E%3Cuse href='%23s' x='40' y='10'/%3E%3Cuse href='%23s' x='20' y='20'/%3E%3C/g%3E%3C/svg%3E");
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: $violet $night;
+
+  @include reduced-motion {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: $night;
+  color: $mist;
+  font: 400 1.0625rem/1.75 $font-text;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: $violet;
+  color: $mist;
+}
+
+:focus-visible {
+  outline: 2px solid $lavender;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+// Évite qu'un mot reste seul sur la dernière ligne d'un paragraphe
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+}
+
+h1,
+h2,
+h3 {
+  font-family: $font-display;
+  font-weight: 700;
+  margin: 0;
+  text-wrap: balance;
+}
+
+// Colonne centrale
+.wrap {
+  width: min(100% - #{$gutter * 2}, #{$wrap-max});
+  margin-inline: auto;
+}
+
+// Garde un mot composé sur une seule ligne : <span class="nowrap">yin-yang</span>
+.nowrap {
+  white-space: nowrap;
+}
+
+// Lien « Aller au contenu » pour le clavier
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 10;
+  background: $mist;
+  color: $night;
+  padding: 0.6rem 0.9rem;
+  text-decoration: none;
+
+  &:focus {
+    top: 1rem;
+  }
+}
+
+// Textes différents à la souris et au toucher : « Cliquez » / « Touchez »
+.only-touch {
+  display: none;
+}
+
+@include touch {
+  .only-mouse {
+    display: none;
+  }
+  .only-touch {
+    display: inline;
+  }
+}
+
+// Caractères japonais écrits à la verticale
+.ja {
+  font-family: $font-display;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 0.35em;
+}

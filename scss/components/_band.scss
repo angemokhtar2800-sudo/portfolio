@@ -1,0 +1,48 @@
+// ============================================================
+// Sections en bande, en-têtes avec kanji, vagues seigaiha
+// ============================================================
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// Bande de vagues entre deux régions
+.wave {
+  height: 40px;
+  background: var(--seigaiha) repeat-x;
+  background-size: 40px 20px;
+}
+
+section.band {
+  position: relative;
+  padding-block: clamp(4.5rem, 11vw, 8rem);
+}
+
+// Kanji vertical à gauche, titre et phrase à droite
+.band-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.5rem 2.5rem;
+  align-items: start;
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+
+  .ja {
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    color: $iris;
+    margin: 0;
+    grid-row: span 2;
+  }
+
+  h2 {
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    line-height: 1.1;
+  }
+
+  p {
+    color: $muted;
+    margin: 0;
+    max-width: 34rem;
+  }
+
+  @include below("phone") {
+    gap: 1rem 1.25rem;
+  }
+}

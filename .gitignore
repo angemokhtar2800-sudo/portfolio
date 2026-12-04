@@ -1,0 +1,25 @@
+# Installé par npm install
+node_modules/
+
+# Les messages des visiteurs en local (jamais publiés)
+data/
+
+# Fichiers de travail, gardés seulement sur cet ordinateur
+blender/
+sauvegardes/
+.impeccable/
+.playwright-mcp/
+.claude/
+.vercel/
+RESUME.md
+PRESENTATION.md
+PRESENTATION.pdf
+
+# Clés et réglages secrets
+.env
+.env.*
+
+# Windows et éditeurs
+Thumbs.db
+desktop.ini
+.vscode/

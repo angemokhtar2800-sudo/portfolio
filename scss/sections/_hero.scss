@@ -1,0 +1,131 @@
+// ============================================================
+// Étang d'accueil : plein écran, koï dessinés dans le <canvas>
+// ============================================================
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.pond {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(120% 90% at 65% 45%, $pond-glow 0%, $water 35%, $deep 70%, $night 100%);
+
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    display: block;
+  }
+}
+
+.pond-body {
+  flex: 1;
+  display: grid;
+  align-items: end;
+  padding-bottom: clamp(3rem, 9vh, 6rem);
+}
+
+// Nom, métier, phrase et boutons posés sur l'eau
+.pond-text {
+  max-width: 36rem;
+  pointer-events: none;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+
+  a {
+    pointer-events: auto;
+  }
+
+  h1 {
+    font-size: clamp(3rem, 8.5vw, 6rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+  }
+
+  .role {
+    font-family: $font-display;
+    font-size: clamp(1.25rem, 2.4vw, 1.625rem);
+    font-weight: 500;
+    color: $lavender;
+    margin: 0 0 0.75rem;
+  }
+
+  .line {
+    color: $muted;
+    max-width: 30rem;
+    margin: 0 0 2.25rem;
+  }
+
+  // Grand écran : les boutons passent à côté du texte
+  @include above("desktop") {
+    max-width: none;
+    display: grid;
+    align-items: end;
+    grid-template-columns: minmax(0, 34rem) auto;
+    column-gap: 3.5rem;
+
+    > :not(.actions) {
+      grid-column: 1;
+    }
+
+    .line {
+      margin-bottom: 0;
+    }
+
+    .actions {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+      align-self: end;
+    }
+  }
+}
+
+// 鯉・陰陽 à la verticale sur le bord droit
+.pond-ja {
+  position: absolute;
+  right: clamp(1rem, 3vw, 2.5rem);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  color: $lavender;
+  margin: 0;
+  pointer-events: none;
+
+  @include below("phone") {
+    top: auto;
+    bottom: 45%;
+  }
+}
+
+// Indice « Effleurez l'eau » / « Touchez l'eau »
+.hint {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 1.5rem;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.875rem;
+  color: $muted;
+  margin: 0;
+  pointer-events: none;
+
+  svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  @include above("desktop") {
+    left: auto;
+    right: clamp(1.25rem, 3vw, 2.5rem);
+    transform: none;
+  }
+}

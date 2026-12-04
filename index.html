@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ange Ait Mokhtar — Développeur</title>
+  <meta name="description" content="Portfolio d'Ange Ait Mokhtar, développeur en 2e année de licence développement et IA à La Manu, à Chartres. À la recherche d'un stage ou d'une alternance.">
+  <meta name="theme-color" content="#140f33">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23241c5c'/%3E%3Cpath d='M16 3a13 13 0 0 1 0 26 6.5 6.5 0 0 1 0-13 6.5 6.5 0 0 0 0-13z' fill='%23efe6ff'/%3E%3Cpath d='M16 3a13 13 0 0 0 0 26 6.5 6.5 0 0 1 0-13 6.5 6.5 0 0 0 0-13z' fill='%233a2338'/%3E%3Ccircle cx='16' cy='9.5' r='2' fill='%23efe6ff'/%3E%3Ccircle cx='16' cy='22.5' r='2' fill='%233a2338'/%3E%3C/svg%3E">
+  <script>document.documentElement.className = "js";</script>
+
+  <!-- Styles : on modifie les fichiers scss/, qui sont compilés dans css/main.css -->
+  <link rel="preload" href="fonts/shipporiminchob1-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/main.css">
+
+  <!-- Scripts : l'étang et les koï, les nénuphars des projets, puis le démarrage -->
+  <script src="js/nuit.js" defer></script>
+  <script src="js/etang.js" defer></script>
+  <script src="js/dragon.js" defer></script>
+  <script src="js/projets.js" defer></script>
+  <script src="js/lanternes.js" defer></script>
+  <script src="js/lucioles.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- ============ ACCUEIL : l'étang en plein écran ============ -->
+  <header class="pond" id="etang">
+    <canvas id="pond-canvas" aria-hidden="true"></canvas>
+
+    <nav class="site-nav wrap" aria-label="Navigation principale">
+      <a class="name" href="#etang">Ange Ait Mokhtar</a>
+      <ul>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#a-propos">À propos</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#lanternes">Lanternes</a></li>
+        <li class="nav-time">
+          <!-- Jour / nuit : la nuit tombe toute seule à l'heure française (js/nuit.js) -->
+          <button class="time-toggle" type="button" aria-pressed="false" aria-label="Passer à la nuit">
+            <svg class="time-toggle__moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M15.5 12.8A6.5 6.5 0 0 1 7.2 4.5a6.5 6.5 0 1 0 8.3 8.3z"/></svg>
+            <svg class="time-toggle__sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2 16 16M4 16l1.8-1.8M14.2 5.8 16 4"/></svg>
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="pond-body wrap">
+      <div class="pond-text">
+        <!-- &nbsp; garde « Ait Mokhtar » ensemble : seul « Ange » reste sur la première ligne -->
+        <h1>Ange Ait&nbsp;Mokhtar</h1>
+        <p class="role">Développeur · 2<sup>e</sup> année de licence</p>
+        <p class="line">Étudiant en Chef de projet Développement et Data, à Chartres. Je cherche un stage du 27 avril 2027 au 19 juillet 2027 et une alternance pour l'année de 2027-2028.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projets">Voir les projets
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5"/></svg>
+          </a>
+          <a class="btn" href="#contact">Me contacter</a>
+        </div>
+      </div>
+    </div>
+
+    <p class="pond-ja ja" lang="ja" aria-hidden="true">鯉・陰陽</p>
+    <p class="hint" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="2.5"/><circle cx="12" cy="12" r="6.5" stroke-opacity=".6"/><circle cx="12" cy="12" r="10.5" stroke-opacity=".3"/></svg>
+      <span class="only-mouse">Effleurez l'eau</span><span class="only-touch">Touchez l'eau</span>
+    </p>
+  </header>
+
+  <div class="wave" aria-hidden="true"></div>
+
+  <main id="contenu">
+    <!-- ============ PROJETS : un nénuphar par projet ============ -->
+    <section class="band" id="projets" aria-labelledby="projets-titre">
+      <div class="lily-pond" id="etang-projets">
+        <canvas id="projects-canvas" aria-hidden="true"></canvas>
+
+        <div class="wrap lily-pond__head">
+          <div class="band-head">
+            <p class="ja" lang="ja" aria-hidden="true">作品</p>
+            <h2 id="projets-titre">Projets</h2>
+            <p>Chaque nénuphar porte un de mes projets. D'autres arrivent bientôt.</p>
+          </div>
+        </div>
+
+        <!-- La brume qui couvre l'étang : un clic la dissipe et réveille le dragon -->
+        <button class="mist-veil" type="button" aria-controls="etang-projets">
+          <span class="mist-veil__ja" lang="ja" aria-hidden="true">霧</span>
+          <span class="mist-veil__label">Dissiper la brume</span>
+          <span class="mist-veil__note">Mes projets dorment sous l'eau.</span>
+        </button>
+
+        <!-- ==================================================
+             VOS PROJETS
+             Un projet = un bloc <article class="project"> … </article>.
+             Pour en ajouter un : copiez un bloc entier, collez-le
+             en dessous et changez les textes. Le nénuphar se crée tout seul,
+             avec le titre <h3> comme nom.
+
+             Facultatif :
+             - data-x="30" data-y="40" : place du nénuphar, en % de l'étang
+             - data-x-mobile / data-y-mobile : la même chose sur téléphone
+             - une image : <img class="project__media" src="images/projet.jpg" alt="Capture du projet">
+               (créez un dossier images/ à côté de index.html)
+             ================================================== -->
+
+        <!-- Modèle d'un projet, à copier :
+
+        <article class="project">
+          <h3>Nom du projet</h3>
+          <p>Ce que fait le projet, pour qui, et ce que j'y ai construit.</p>
+          <p class="stack">HTML, SCSS, PHP</p>
+          <div class="project__links">
+            <a class="btn primary" href="https://...">Voir en ligne</a>
+            <a class="btn" href="https://github.com/...">Code sur GitHub</a>
+          </div>
+        </article>
+        -->
+
+        <article class="project">
+          <h3>Ce portfolio</h3>
+          <p>Le site que vous visitez : un étang japonais de nuit où deux koï, mon signe des Poissons et le <span class="nowrap">yin-yang</span>, nagent autour l'un de l'autre, fuient la souris et se fondent en dragon sous la brume.</p>
+          <p>L'eau, les koï, le dragon et les lanternes sont dessinés en JavaScript sur canvas. Le site suit la vraie nuit à Chartres, et un petit serveur Node garde les messages des visiteurs. Il se parcourt au clavier, sur téléphone et avec un lecteur d'écran.</p>
+          <p class="stack">HTML, SCSS, JavaScript (canvas), Node.js</p>
+          <div class="project__links">
+            <a class="btn primary" href="#lanternes">Laisser une lanterne</a>
+            <a class="btn" href="#etang">Revoir l'étang</a>
+          </div>
+        </article>
+
+        <!-- Nénuphars d'attente, à remplacer par les prochains vrais projets -->
+        <article class="project">
+          <h3>Prochain projet</h3>
+          <p>Ce nénuphar accueillera un prochain projet, de cours ou personnel.</p>
+          <p class="stack">En préparation</p>
+        </article>
+
+        <article class="project">
+          <h3>Bientôt ici</h3>
+          <p>En attendant, vous pouvez télécharger mon CV ou m'écrire.</p>
+          <div class="project__links">
+            <a class="btn primary" href="cv/CV-Ange-Ait-Mokhtar.pdf" download>Télécharger mon CV</a>
+            <a class="btn" href="#contact">Me contacter</a>
+          </div>
+        </article>
+
+        <p class="lily-hint" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="2.5"/><circle cx="12" cy="12" r="6.5" stroke-opacity=".6"/><circle cx="12" cy="12" r="10.5" stroke-opacity=".3"/></svg>
+          <span class="only-mouse">Cliquez sur un nénuphar</span><span class="only-touch">Touchez un nénuphar</span>
+        </p>
+      </div>
+    </section>
+
+    <div class="wave" aria-hidden="true"></div>
+
+    <!-- ============ À PROPOS ============ -->
+    <section class="band" id="a-propos" aria-labelledby="a-propos-titre">
+      <div class="wrap">
+        <div class="band-head">
+          <p class="ja" lang="ja" aria-hidden="true">魚座</p>
+          <h2 id="a-propos-titre">À propos</h2>
+        </div>
+        <div class="about-grid">
+          <div>
+            <p>J'ai toujours adoré la technologie. Au lycée, j'ai choisi la spécialité NSI (numérique et sciences informatiques), et je suis aujourd'hui en deuxième année de licence à La Manu, en développement et intelligence artificielle.</p>
+            <p>J'habite à Chartres et je peux travailler à distance. Je cherche un stage du 27 avril 2027 au 19 juillet 2027 et une alternance pour l'année de 2027-2028.</p>
+            <h3 class="skills-title">Langages</h3>
+            <ul class="skills">
+              <li>HTML</li>
+              <li>CSS / SCSS</li>
+              <li>JavaScript</li>
+              <li>PHP</li>
+              <li>Python</li>
+            </ul>
+            <h3 class="skills-title">Logiciels</h3>
+            <ul class="skills">
+              <li>VS Code</li>
+              <li>Suite Office</li>
+              <li>Suite Adobe</li>
+            </ul>
+            <h3 class="skills-title">Langues</h3>
+            <ul class="skills">
+              <li>Français</li>
+              <li>Anglais</li>
+            </ul>
+            <p class="about-more">Esprit d'équipe, autonome, polyvalent et attentif. En dehors du code : musique, jeux vidéo, marche et culture.</p>
+          </div>
+
+          <div>
+            <p class="sign">Deux koï qui tournent l'un autour de l'autre : mon signe, les Poissons, et le <span class="nowrap">yin-yang</span>. Le code rigoureux d'un côté, le soin du détail de l'autre.</p>
+
+            <h3 class="skills-title">Parcours</h3>
+            <ol class="timeline">
+              <li>
+                <span class="timeline__when">2026 — aujourd'hui</span>
+                <span class="timeline__what">Bachelor à La Manu, Chartres</span>
+                <span class="timeline__where">2<sup>e</sup> année, développement et IA</span>
+              </li>
+              <li>
+                <span class="timeline__when">2026 · 2 mois</span>
+                <span class="timeline__what">CDD préparateur de commandes</span>
+                <span class="timeline__where">Drive Intermarché · travail en équipe, service client</span>
+              </li>
+              <li>
+                <span class="timeline__when">2026 · 9 semaines</span>
+                <span class="timeline__what">Stage en communication et programmation</span>
+                <span class="timeline__where">Grand Litier, Chartres</span>
+              </li>
+              <li>
+                <span class="timeline__when">2025 · 1 mois</span>
+                <span class="timeline__what">CDD préparateur de commandes</span>
+                <span class="timeline__where">Drive Intermarché · travail en équipe, service client</span>
+              </li>
+              <li>
+                <span class="timeline__when">2025</span>
+                <span class="timeline__what">Bac général</span>
+                <span class="timeline__where">Spécialités physique-chimie et NSI</span>
+              </li>
+            </ol>
+
+            <div class="actions about-cv">
+              <a class="btn primary" href="cv/CV-Ange-Ait-Mokhtar.pdf" download>Télécharger mon CV
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2v9M3.5 7 8 11.5 12.5 7M3 14h10"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="band" id="contact" aria-labelledby="contact-titre">
+      <div class="wrap contact-grid">
+        <div>
+          <div class="band-head">
+            <p class="ja" lang="ja" aria-hidden="true">連絡</p>
+            <h2 id="contact-titre">Écrivez-moi</h2>
+          </div>
+          <p>Pour un stage du 27 avril 2027 au 19 juillet 2027 et une alternance pour l'année de 2027-2028, à Chartres ou à distance.</p>
+          <!-- Liens GitHub et LinkedIn à ajouter ici plus tard :
+               <a class="btn" href="https://github.com/...">GitHub</a> -->
+          <div class="actions">
+            <a class="btn primary" href="mailto:angemokhtar2800@gmail.com">angemokhtar2800@gmail.com</a>
+            <a class="btn" href="cv/CV-Ange-Ait-Mokhtar.pdf" download>Télécharger mon CV</a>
+          </div>
+        </div>
+        <div class="meeting">
+          <canvas id="meeting-canvas" aria-hidden="true"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <div class="wave" aria-hidden="true"></div>
+
+    <!-- ============ LANTERNES FLOTTANTES : les messages des visiteurs ============ -->
+    <section class="band" id="lanternes" aria-labelledby="lanternes-titre">
+      <div class="lantern-pond">
+        <canvas id="lanterns-canvas" aria-hidden="true"></canvas>
+
+        <div class="wrap lantern-pond__inner">
+          <div class="lantern-intro">
+            <div class="band-head">
+              <p class="ja" lang="ja" aria-hidden="true">灯籠</p>
+              <h2 id="lanternes-titre">Lanternes flottantes</h2>
+              <p>Au Japon, on dépose sur l'eau des lanternes de papier qui portent un message. Laissez-moi un avis, un conseil ou un mot&nbsp;: votre lanterne rejoindra les autres sur l'étang.</p>
+            </div>
+
+            <form class="lantern-form" novalidate>
+              <label class="field">
+                <span class="field__label">Votre nom <small>(facultatif)</small></span>
+                <input name="nom" type="text" maxlength="40" autocomplete="name">
+              </label>
+              <label class="field">
+                <span class="field__label">Votre message</span>
+                <textarea name="message" maxlength="280" rows="4" required aria-describedby="lantern-count"></textarea>
+              </label>
+              <p class="lantern-form__count" id="lantern-count">0 / 280</p>
+              <!-- Champ piège invisible : seuls les robots le remplissent -->
+              <label class="field field--trap" aria-hidden="true">
+                <span>Site web</span>
+                <input name="site" type="text" tabindex="-1" autocomplete="off">
+              </label>
+              <button class="btn primary" type="submit">Poser ma lanterne sur l'eau</button>
+              <p class="lantern-form__status" role="status"></p>
+            </form>
+          </div>
+        </div>
+
+        <!-- Les lanternes dérivent dans ce calque ; chacune est un bouton (js/lanternes.js) -->
+        <div class="lantern-layer">
+          <p class="lantern-empty" hidden>Aucune lanterne pour l'instant. Posez la première.</p>
+          <article class="lantern-card" id="lantern-card" hidden aria-live="polite">
+            <button class="lantern-card__close" type="button" aria-label="Fermer la lanterne">
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12"/></svg>
+            </button>
+            <p class="lantern-card__message"></p>
+            <p class="lantern-card__meta"><span class="lantern-card__name"></span> · <span class="lantern-card__date"></span></p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="wave" aria-hidden="true"></div>
+  <footer>
+    <div class="wrap">
+      <span>© <span id="annee">2026</span> Ange Ait Mokhtar</span>
+      <span>Développeur · Chartres</span>
+    </div>
+  </footer>
+</body>
+</html>

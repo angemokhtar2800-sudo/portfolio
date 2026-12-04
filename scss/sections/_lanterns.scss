@@ -1,0 +1,264 @@
+// ============================================================
+// Lanternes flottantes : le formulaire à gauche, l'étang à droite
+// (sur téléphone : le formulaire, puis l'étang en dessous).
+// Les lanternes sont dessinées dans le canvas ; un bouton invisible
+// est posé sur chacune pour la souris et le clavier (js/lanternes.js).
+// ============================================================
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+#lanternes {
+  padding-block: 0;
+  background: $water;
+}
+
+.lantern-pond {
+  position: relative;
+  isolation: isolate;
+  min-height: max(100svh, 46rem);
+  padding-block: clamp(4.5rem, 11vw, 8rem);
+
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    display: block;
+  }
+
+  &__inner {
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+  }
+}
+
+.lantern-intro {
+  max-width: 28rem;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+
+  .band-head {
+    margin-bottom: 2rem;
+  }
+
+  @include below("tablet") {
+    max-width: none;
+  }
+}
+
+// ------------------------------------------------------------
+// Le formulaire, posé sur une plaque de nuit
+// ------------------------------------------------------------
+.lantern-form {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  border: 1px solid $line-strong;
+  background: rgba($night, 0.88);
+  text-shadow: none;
+  pointer-events: auto;
+
+  &__count {
+    margin: -0.5rem 0 0;
+    justify-self: end;
+    font-size: 0.875rem;
+    color: $muted;
+  }
+
+  &__status {
+    margin: 0;
+    min-height: 1.75em;
+    color: $lavender;
+  }
+
+  .btn {
+    justify-self: start;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: progress;
+    }
+  }
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+
+  &__label {
+    font-weight: 500;
+
+    small {
+      font-weight: 400;
+      font-size: 0.875rem;
+      color: $muted;
+    }
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid $line-strong;
+    background: rgba($night, 0.6);
+    color: $mist;
+    font: inherit;
+    @include ease(border-color);
+
+    &:hover {
+      border-color: $lavender;
+    }
+
+    &:focus-visible {
+      border-color: $lavender;
+      outline-offset: 2px;
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 6.5rem;
+  }
+
+  // Le champ piège reste hors de l'écran
+  &--trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+}
+
+// ------------------------------------------------------------
+// L'étang des lanternes
+// ------------------------------------------------------------
+.lantern-layer {
+  position: absolute;
+  z-index: 1;
+  top: clamp(4.5rem, 11vw, 8rem);
+  bottom: 3rem;
+  left: max(#{$gutter}, calc((100% - #{$wrap-max}) / 2 + 31rem));
+  right: $gutter;
+
+  @include below("tablet") {
+    position: relative;
+    inset: auto;
+    height: 65svh;
+    min-height: 26rem;
+    margin: 2rem $gutter 0;
+  }
+}
+
+// Le bouton posé sur chaque lanterne (sa place vient du JavaScript)
+.lantern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -1.375rem 0 0 -1.375rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -0.25rem;
+    border: 1px solid $lavender;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity $fast $ease-out;
+  }
+
+  &:hover::after,
+  &[aria-expanded="true"]::after {
+    opacity: 0.6;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $lavender;
+    outline-offset: 4px;
+  }
+}
+
+.lantern-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  // Sous le lotus, qui occupe le milieu de l'étang
+  place-items: end center;
+  margin: 0;
+  padding: $gutter $gutter 2.5rem;
+  text-align: center;
+  color: $muted;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+// Le message d'une lanterne, ouvert près d'elle
+.lantern-card {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  width: min(20rem, 100%);
+  padding: 1.25rem 3.25rem 1rem 1.25rem;
+  border: 1px solid $line-strong;
+  background: rgba($night, 0.95);
+
+  &__message {
+    margin: 0 0 0.75rem;
+    font-family: $font-display;
+    font-weight: 500;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+
+  &__meta {
+    margin: 0;
+    font-size: 0.875rem;
+    color: $muted;
+  }
+
+  &__name {
+    color: $lavender;
+  }
+
+  &__close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 1px solid $line-strong;
+    background: none;
+    color: $mist;
+    cursor: pointer;
+    @include ease(border-color);
+
+    &:hover {
+      border-color: $mist;
+    }
+
+    svg {
+      width: 12px;
+      height: 12px;
+    }
+  }
+}

@@ -12,8 +12,18 @@ const { WAIT_BETWEEN_POSTS, TOO_SOON, readInput } = require("../lib/lanternes");
 const KEY = "lanternes";
 const KEEP = 300; // on garde les 300 dernières lanternes
 
-const DB_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const DB_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+// Vercel peut ajouter un préfixe à ces noms (par exemple STORAGE_KV_REST_API_URL) :
+// on prend la première adresse trouvée, avec la clé qui porte le même préfixe.
+function findDatabase(env) {
+  for (const [name, url] of Object.entries(env)) {
+    const m = name.match(/^(.*)(KV_REST_API|REDIS_REST)_URL$/);
+    if (!m || !url) continue;
+    const token = env[`${m[1]}${m[2]}_TOKEN`];
+    if (token) return { url, token };
+  }
+  return {};
+}
+const { url: DB_URL, token: DB_TOKEN } = findDatabase(process.env);
 
 // Envoie une commande à la base, par exemple ["LRANGE", "lanternes", "0", "-1"]
 async function redis(command) {
